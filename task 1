@@ -1,0 +1,72 @@
+#include <iostream>
+#include <string>
+using namespace std;
+class Product 
+{
+protected:
+    string productName;
+    double price;
+public:
+    Product(string name, double p) 
+{
+        productName = name;
+        price = p;
+}
+    void displayProduct() 
+{
+        cout << "Product Name: " << productName << endl;
+        cout << "Price: " << price << endl;
+    }
+};
+ 
+class Electronics : public Product 
+{
+protected:
+    string brand;
+    int warrantyYears;
+ 
+public:
+    Electronics(string name, double p, string b, int w):Product(name, p) 
+{
+        brand = b;
+        warrantyYears = w;
+    }
+ 
+    void displayElectronics() 
+{
+        displayProduct();
+        cout << "Brand: " << brand << endl;
+        cout << "Warranty: " << warrantyYears << " years" << endl;
+    }
+};
+ 
+class MobilePhone : public Electronics 
+{
+private:
+    int batteryCapacity;
+    string cameraSpecs;
+ 
+public:
+    MobilePhone(string name, double p, string b, int w,int battery,string camera)
+        : Electronics(name, p, b, w) {
+        batteryCapacity = battery;
+        cameraSpecs = camera;
+    }
+ 
+    void displayMobilePhone() 
+{
+        displayElectronics();
+        cout << "Battery Capacity: " << batteryCapacity << " mAh" << endl;
+        cout << "Camera Specs: " << cameraSpecs << endl;
+    }
+};
+ 
+int main() 
+{
+MobilePhone phone("Infinix hot 60i", 60000.0, "Infinix", 1, 51600
+, "60MP Main Camera");
+    phone.displayMobilePhone();
+    return 0;
+}
+
+
