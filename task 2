@@ -1,0 +1,74 @@
+#include <iostream>
+#include <string>
+using namespace std;
+class Device 
+{
+protected:
+    string deviceID;
+    string powerStatus;
+ 
+public:
+    Device(string id = "N/A", string status = "Off")
+ {
+        deviceID = id;
+        powerStatus = status;
+        cout << "Device constructor called for ID: " << deviceID << endl;
+    }
+ 
+    void displayDevice()
+ {
+        cout << "Device ID: " << deviceID << endl;
+        cout << "Power Status:" << powerStatus << endl;
+    }
+}; 
+class Smartphone : virtual public Device 
+{
+protected:
+    string simSupport;
+public:
+    Smartphone(string id, string status, string sim) : Device(id, status) {
+        simSupport = sim;
+ }
+    void displaySmartphone() 
+{
+        cout << "SIM Support: " << simSupport << endl;
+    }
+};
+class Laptop : virtual public Device 
+{
+protected:
+    string keyboardType;
+public:
+    Laptop(string id, string status, string kb) : Device(id, status) 
+{
+        keyboardType = kb;
+}
+    void displayLaptop()
+{
+        cout << "Keyboard Type: " << keyboardType << endl;
+    }
+};
+ 
+class SmartTablet : public Smartphone, public Laptop 
+{
+public:
+    SmartTablet(string id, string status, string sim, string kb): Device(id, status), Smartphone(id, status, sim), Laptop(id, status, kb) 
+{
+}
+ 
+    void displaySmartTablet() 
+{
+        displayDevice();
+        displaySmartphone();
+        displayLaptop();
+        cout << "Device Address in SmartTablet: " << &deviceID << endl;
+    }
+};
+ 
+int main() 
+{
+SmartTablet tab("ST 110", "On", "Dual 4G SIM", "Detachable Backlit Keyboard");
+    cout << endl;
+    tab.displaySmartTablet();
+    return 0;
+}
